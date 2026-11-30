@@ -44,7 +44,7 @@ const TEXT = {
   "teams.lead":
     "Grab a cup. Our students always have the best tea. That’s the tea.",
   "teams.groupSAB": "SA–B",
-  "teams.countSAB": "3 TEAMS",
+  "teams.countSAB": "4 TEAMS",
   "teams.groupCE": "C–E",
   "teams.countCE": "1 TEAM",
   // ---- People
@@ -139,8 +139,14 @@ const TEAMS = {
     team: 'Rono',
     members: ['Riku Mito'],
   },
+  'spiral-uzumaki': {
+    label: 'SA–B  /  TEAM 04',
+    project: 'Time Spiral',
+    team: 'SPIRAL UZUMAKI',
+    members: ['Taisuke Kato', 'Misaki Fukuhara', 'Sebastian Alexander Irvan', 'Aoi Kuniyoshi', 'Amirah Faraulah Johari', 'Echegaray Hitomi', 'Taisei Fujita'],
+  },
   'were-creatures': {
-    label: 'C–E  /  TEAM 04',
+    label: 'C–E  /  TEAM 05',
     project: 'Exploration Adventure Game',
     team: 'We’re Creatures',
     members: ['Natsume Tsukamoto', 'Yukino Kurata', 'Misora Sugano', 'Sayoko Ishii', 'Yui Mizoguchi', 'Ruri Nakamura'],
