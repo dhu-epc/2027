@@ -70,7 +70,7 @@ img { display: block; }
 /* vertical guides run the full screen height, above and below the centered sheet */
 .desktop .hero .gv { top: calc(var(--hoff, 0) * -1px / var(--hs, 1)); height: calc(var(--hh, 816) * 1px / var(--hs, 1)); }
 .teams  { height: 3192px; }
-.people { height: 1464px; }
+.people { height: 1176px; }
 .footer { height: 240px; }
 
 /* Guide lines */
