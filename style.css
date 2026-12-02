@@ -182,6 +182,12 @@ img { display: block; }
 .modal-media { display: flex; flex-direction: column; gap: 24px; }
 .modal [hidden] { display: none; } /* the global img { display: block } would otherwise win */
 .modal-media img#modal-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid rgba(255,255,255,.5); }
+/* Extra photos: 72 × 48 thumbnails (3 × 2 cells); the selected one swaps into the main image */
+.modal-thumbs { display: flex; flex-wrap: wrap; gap: 24px; margin-top: -24px; padding-top: 24px; }
+.modal-thumbs button { width: 72px; height: 48px; padding: 0; background: none; border: 1px solid rgba(255,255,255,.4); cursor: pointer; opacity: .55; transition: opacity .2s; }
+.modal-thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+.modal-thumbs button:hover, .modal-thumbs button:focus-visible { opacity: .85; outline: none; }
+.modal-thumbs button[aria-current="true"] { opacity: 1; border: 1.5px solid var(--white); }
 .modal .modal-logo { margin-top: 24px; width: auto; height: 96px; max-width: 100%; object-fit: contain; object-position: left center; }
 .modal .lbl  { font-size: 12px; line-height: 24px; letter-spacing: .08em; color: rgba(255,255,255,.75); white-space: pre; }
 .modal .proj { margin-top: 24px; font-size: 56px; line-height: 48px; }
@@ -222,7 +228,10 @@ img { display: block; }
   .modal-inner { grid-template-columns: 1fr; gap: 24px; padding: 72px 24px 24px; }
   .modal-inner > .modal-head { order: -1; } /* photo, then title, then members */
   .modal-media { display: contents; }
-  .modal-media img#modal-img { order: -2; }
+  .modal-media img#modal-img, .modal-thumbs { order: -2; }
+  .modal-thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: -16px; padding-top: 0; }
+  .modal-thumbs[hidden] { display: none; }
+  .modal-thumbs button { width: auto; height: auto; aspect-ratio: 3 / 2; }
   .modal .modal-logo { height: 72px; }
   .modal .proj { font-size: 40px; line-height: 48px; }
   .modal .team { font-size: 18px; }

@@ -167,6 +167,7 @@ const TEAMS = {
     label: 'SA–B  /  TEAM 07',
     project: 'Rekindle',
     team: 'SAG226',
+    photos: 5,
     members: ['Makiko Ebata Yamada', 'Aran Goto', 'Huh Joo One', 'Rehan Kabir', 'Keitaro Kishi', 'Airi Konno', 'Tomoya Kuda', 'Kojiro Ishii', 'Yoji Miura', 'Seio Naganuma', 'Yuino Nakajima', 'Kai Naoe', 'Haku Nonoichiya', 'Ayaka Taji', 'Mizu Takahashi', 'Fea Ayla Teke', 'Karina Tsukada', 'Niina Uchida', 'Nao Yoshida', 'Sayuki Tokito'],
   },
   'were-creatures': {
