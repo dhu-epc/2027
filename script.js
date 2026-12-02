@@ -163,6 +163,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const t = TEAMS[key];
     if (!t) return;
     $('modal-img').src = `teams/${key}/${key}_main.jpg`;
+    // Extra photos (teams/<key>/<key>_photo-01.jpg …): thumbnails under the main image, click to swap
+    const photos = [`teams/${key}/${key}_main.jpg`, ...Array.from({ length: t.photos || 0 },
+      (_, i) => `teams/${key}/${key}_photo-${String(i + 1).padStart(2, '0')}.jpg`)];
+    $('modal-thumbs').hidden = photos.length < 2;
+    $('modal-thumbs').replaceChildren(...(photos.length < 2 ? [] : photos.map((src, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Photo ${i + 1} of ${photos.length}`);
+      b.setAttribute('aria-current', String(i === 0));
+      const img = document.createElement('img');
+      img.src = src; img.alt = ''; img.loading = 'lazy';
+      b.append(img);
+      b.addEventListener('click', () => {
+        $('modal-img').src = src;
+        $('modal-thumbs').querySelectorAll('button').forEach((x) => x.setAttribute('aria-current', String(x === b)));
+      });
+      return b;
+    })));
     $('modal-img').alt = `Team ${t.team}`;
     $('modal-lbl').textContent = t.label;
     $('modal-proj').textContent = t.project;
