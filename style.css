@@ -182,7 +182,7 @@ img { display: block; }
 .modal-media { display: flex; flex-direction: column; gap: 24px; }
 .modal [hidden] { display: none; } /* the global img { display: block } would otherwise win */
 .modal-media img#modal-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid rgba(255,255,255,.5); }
-.modal .modal-logo { align-self: flex-start; width: auto; height: 48px; max-width: 100%; object-fit: contain; }
+.modal .modal-logo { margin-top: 24px; width: auto; height: 96px; max-width: 100%; object-fit: contain; object-position: left center; }
 .modal .lbl  { font-size: 12px; line-height: 24px; letter-spacing: .08em; color: rgba(255,255,255,.75); white-space: pre; }
 .modal .proj { margin-top: 24px; font-size: 56px; line-height: 48px; }
 .modal .team { margin-top: 24px; font-size: 20px; line-height: 24px; white-space: pre-wrap; }
@@ -190,8 +190,8 @@ img { display: block; }
 .modal .cap  { margin-bottom: 0; font-size: 12px; line-height: 24px; letter-spacing: .08em; color: rgba(255,255,255,.7); }
 .modal .txt  { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.95); }
 .modal ul { list-style: none; }
-#modal-members { display: flex; flex-wrap: wrap; column-gap: 24px; } /* names run across, as many per line as fit */
-#modal-members li { white-space: nowrap; }
+#modal-members, #modal-links { display: flex; flex-wrap: wrap; column-gap: 24px; } /* run across, as many per line as fit */
+#modal-members li, #modal-links li { white-space: nowrap; }
 .modal-head #modal-links-wrap { margin-top: 24px; }
 #modal-members-wrap.after-head { margin-top: 24px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.4); }
 .modal .links a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
@@ -202,12 +202,28 @@ img { display: block; }
   font: 500 11px/1 var(--mono); letter-spacing: .08em; padding: 0; cursor: pointer;
 }
 .modal-close:hover { background: rgba(255,255,255,.15); }
+.modal:focus { outline: none; } /* the dialog itself takes focus on open (script.js), so no ring appears on CLOSE */
+.modal-close:focus-visible, .modal-nav:focus-visible { outline: none; background: rgba(255,255,255,.25); }
+/* Prev / next team. Narrow screens: in the top row, left of CLOSE. Wide screens: outside the modal, on both sides. */
+.modal-nav {
+  position: absolute; top: 24px; width: 48px; height: 24px;
+  background: none; border: 1px solid var(--white); color: var(--white);
+  font: 500 14px/1 var(--mono); padding: 0; cursor: pointer;
+}
+.modal-nav.next { right: 144px; }
+.modal-nav.prev { right: 216px; }
+.modal-nav:hover { background: rgba(255,255,255,.15); }
+@media (min-width: 1380px) {
+  .modal-nav { position: fixed; top: 50%; width: 48px; height: 48px; margin-top: -24px; font-size: 20px; }
+  .modal-nav.prev { right: auto; left: calc(50% - 601.5px - 72px); }
+  .modal-nav.next { right: calc(50% - 601.5px - 72px); }
+}
 @media (max-width: 720px) {
   .modal-inner { grid-template-columns: 1fr; gap: 24px; padding: 72px 24px 24px; }
   .modal-inner > .modal-head { order: -1; } /* photo, then title, then members */
   .modal-media { display: contents; }
   .modal-media img#modal-img { order: -2; }
-  .modal .modal-logo { order: -2; }
+  .modal .modal-logo { height: 72px; }
   .modal .proj { font-size: 40px; line-height: 48px; }
   .modal .team { font-size: 18px; }
 }

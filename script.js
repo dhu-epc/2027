@@ -156,6 +156,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!modal) return; // pages without team cards (about.html)
   const $ = (id) => document.getElementById(id);
   let opener = null;
+  let current = null;
+  const keys = Object.keys(TEAMS);
 
   function open(key, btn) {
     const t = TEAMS[key];
@@ -186,13 +188,23 @@ document.addEventListener('DOMContentLoaded', () => {
       li.append(el);
       return li;
     }));
-    // Many members → two columns. No about → members/links move to the right column.
+    // No about → members/links move to the right column.
     const side = t.about ? $('modal-media') : $('modal-head');
     side.append($('modal-members-wrap'), $('modal-links-wrap'));
     $('modal-members-wrap').classList.toggle('after-head', !t.about);
-    opener = btn;
-    modal.showModal();
+    current = key;
+    if (btn) opener = btn;
+    modal.scrollTop = 0;
+    if (!modal.open) { modal.showModal(); modal.focus(); } // focus the dialog, not CLOSE, so no focus ring shows on open
   }
+
+  // Prev / next team (wraps around); also ← → keys while the modal is open
+  const step = (d) => open(keys[(keys.indexOf(current) + d + keys.length) % keys.length]);
+  modal.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => step(+b.dataset.nav)));
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
 
   document.querySelectorAll('.card[data-team]').forEach((btn) => {
     btn.addEventListener('click', () => open(btn.dataset.team, btn));
