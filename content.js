@@ -49,19 +49,19 @@ const TEXT = {
   "teams.countCE": "2 TEAMS",
   // ---- People
   "people.sheet": "SHEET 03 — CREDITS",
-  "people.lead": "MC, judges and our special thanks. Details coming soon.",
+  "people.lead": "MC, judges and the organizer. Details coming soon.",
   "people.mc": "MC",
   "people.tba": "TBA",
   "people.nameAff": "Name / Affiliation",
   "people.judges": "JUDGES",
-  "people.thanks": "SPECIAL THANKS",
+  "people.thanks": "ORGANIZER",
   // Names under the photos (photo: people/<key>.jpg)
   "people.moteki": "Miho Moteki",
   "people.fujii": "Naotaka Fujii",
   "people.yoshimura": "Takeshi Yoshimura",
   "people.ebata": "Makiko Ebata Yamada",
-  "people.students": "Student Judges",
-  "people.studentsAff": "Two DHU students",
+  "people.students": "Sena &amp; Yuka",
+  "people.studentsAff": "Student Judges",
   // ---- Footer
   "footer.credit": "Concept &amp; Design: Youmi Nagase",
   "footer.copyright": "<small>© DHU EPC 2027</small>",

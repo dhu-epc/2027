@@ -26,7 +26,7 @@ Static HTML/CSS/JS — open `index.html` in a browser, no build step.
   Simple HTML is allowed (`<br>`). `<br class="m-br">` breaks the line in the mobile footer only.
 - **Teams** — add the team to `TEAMS` in `content.js`, put the photo at
   `teams/<team-name>/<team-name>_main.jpg` (3:2), and add a card in `index.html` (copy an existing one).
-- **People (MC / judges / special thanks)** — names are still placeholders (`people.tba`, `people.nameAff`).
+- **People (MC / judges / organizer)** — names are still placeholders (`people.tba`, `people.nameAff`).
 - **Publish** — push to `main`. GitHub Pages rebuilds the site in about a minute.
 
 ### Design rules
@@ -59,7 +59,7 @@ HTML / CSS / JavaScript だけで作った静的サイトです。ビルドは�
   `<br>` で改行できます。`<br class="m-br">` は、スマホ版のフッターでだけ改行します。
 - **チーム** — `content.js` の `TEAMS` にチームを追加し、写真を `teams/<チーム名>/<チーム名>_main.jpg`（3:2）に置きます。
   そのうえで、`index.html` にカードを追加します（既存のカードをコピーして使ってください）。
-- **出演者（MC / 審査員 / Special Thanks）** — 名前はまだ仮の表示です（`people.tba`、`people.nameAff`）。
+- **出演者（MC / 審査員 / Organizer）** — 名前はまだ仮の表示です（`people.tba`、`people.nameAff`）。
 - **公開** — `main` ブランチに push します。1分ほどで GitHub Pages に反映されます。
 
 ### デザインの決まり
