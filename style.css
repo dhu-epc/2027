@@ -210,7 +210,7 @@ img { display: block; }
 .modal-close:hover { background: rgba(255,255,255,.15); }
 .modal:focus { outline: none; } /* the dialog itself takes focus on open (script.js), so no ring appears on CLOSE */
 .modal-close:focus-visible, .modal-nav:focus-visible { outline: none; background: rgba(255,255,255,.25); }
-/* Prev / next team. Narrow screens: in the top row, left of CLOSE. Wide screens: outside the modal, on both sides. */
+/* Prev / next team. Narrow screens: in the top row, left of CLOSE (hidden on phones: swipe instead). Wide screens: outside the modal, on both sides. */
 .modal-nav {
   position: absolute; top: 24px; width: 48px; height: 24px;
   background: none; border: 1px solid var(--white); color: var(--white);
@@ -225,13 +225,16 @@ img { display: block; }
   .modal-nav.next { right: calc(50% - 601.5px - 72px); }
 }
 @media (max-width: 720px) {
-  .modal-inner { grid-template-columns: 1fr; gap: 24px; padding: 72px 24px 24px; }
+  .modal-inner { grid-template-columns: 1fr; gap: 24px; padding: 48px 24px 24px; }
+  .modal-nav { display: none; } /* swipe left / right instead (script.js) */
+  .modal-close { top: 0; right: 0; width: 48px; height: 48px; border: none; font-size: 24px; } /* just the × */
+  .modal-close .close-word { display: none; }
   .modal-inner > .modal-head { order: -1; } /* photo, then title, then members */
   .modal-media { display: contents; }
   .modal-media img#modal-img, .modal-thumbs { order: -2; }
-  .modal-thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: -16px; padding-top: 0; }
+  .modal-thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: -16px; padding-top: 0; } /* one row; minmax(0, …) keeps the images from pushing past the edge */
   .modal-thumbs[hidden] { display: none; }
-  .modal-thumbs button { width: auto; height: auto; aspect-ratio: 3 / 2; }
+  .modal-thumbs button { width: auto; min-width: 0; height: auto; aspect-ratio: 3 / 2; }
   .modal .modal-logo { height: 72px; }
   .modal .proj { font-size: 40px; line-height: 48px; }
   .modal .team { font-size: 18px; }

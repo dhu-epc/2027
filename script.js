@@ -219,6 +219,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // Prev / next team (wraps around); also ← → keys while the modal is open
   const step = (d) => open(keys[(keys.indexOf(current) + d + keys.length) % keys.length]);
   modal.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => step(+b.dataset.nav)));
+  // Swipe left / right (phones, where the arrow buttons are hidden)
+  let touch = null;
+  modal.addEventListener('touchstart', (e) => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  modal.addEventListener('touchend', (e) => {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch.clientX;
+    const dy = e.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  });
   modal.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
