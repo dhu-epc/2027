@@ -44,9 +44,9 @@ const TEXT = {
   "teams.lead":
     "Grab a cup. Our students always have the best tea. That’s the tea.",
   "teams.groupSAB": "SA–B",
-  "teams.countSAB": "4 TEAMS",
+  "teams.countSAB": "6 TEAMS",
   "teams.groupCE": "C–E",
-  "teams.countCE": "1 TEAM",
+  "teams.countCE": "2 TEAMS",
   // ---- People
   "people.sheet": "SHEET 03 — CREDITS",
   "people.lead": "MC, judges and our special thanks. Details coming soon.",
@@ -120,6 +120,7 @@ const TEXT = {
 
 // Teams: shown on the cards and in the modal (from each team's info doc).
 // Photo: teams/<key>/<key>_main.jpg
+// Optional: logo: 'png' → teams/<key>/<key>_logo.png, url / video → LINKS in the modal
 const TEAMS = {
   'eigottesa-ez': {
     label: 'SA–B  /  TEAM 01',
@@ -145,12 +146,35 @@ const TEAMS = {
     team: 'SPIRAL UZUMAKI',
     members: ['Taisuke Kato', 'Misaki Fukuhara', 'Sebastian Alexander Irvan', 'Aoi Kuniyoshi', 'Amirah Faraulah Johari', 'Echegaray Hitomi', 'Taisei Fujita'],
   },
+  'sonder': {
+    label: 'SA–B  /  TEAM 05',
+    project: 'Jouska',
+    team: 'Sonder',
+    members: ['Yuki Iwamoto', 'Ryusei Suzuki', 'Darshan G Arsid', 'Akira Logvinovas'],
+    logo: 'png',
+  },
+  'overnight-artelier': {
+    label: 'SA–B  /  TEAM 06',
+    project: 'About us, Overnight Artelier',
+    team: 'Overnight Artelier',
+    members: ['Akito Albari', 'Taiyo Parent', 'Hwajung Kim'],
+    about: 'We would love to present the journey of our game studio, from bringing together a group of passionate individuals to establishing an official university game development club and exhibiting at Tokyo Game Show 2025. We will share our creative process, the challenges we faced, and how we transformed our ideas into a playable game. We will also introduce Mask Mystique, our current suspense-adventure game featuring Mimo, a small cat exploring a mysterious world, before discussing our future ambitions and vision as an independent game studio. We hope this presentation will enable the younger generation to pursue their dreams.',
+    url: 'https://overnight-artelier.itch.io/masqmystique',
+    video: 'https://youtu.be/9P90k95n2eA',
+    logo: 'png',
+  },
   'were-creatures': {
-    label: 'C–E  /  TEAM 05',
+    label: 'C–E  /  TEAM 07',
     project: 'Exploration Adventure Game',
     team: 'We’re Creatures',
     members: ['Natsume Tsukamoto', 'Yukino Kurata', 'Misora Sugano', 'Sayoko Ishii', 'Yui Mizoguchi', 'Ruri Nakamura'],
-    about: 'Explore the town, collect items, talk to its residents, and search for your parents. The theme of this game is love. There are multiple endings, and the choices you make throughout the game will determine which ending you reach.',
+    about: 'Explore the town, collect items, talk to its residents, and search for your parents. The theme of this game is love. There are multiple endings, and the choices you make throughout the game will determine which ending you reach. By making the right choices, you can achieve the best possible ending. By the time you finish this game, you will have discovered many different forms of love.',
+  },
+  'studist': {
+    label: 'C–E  /  TEAM 08',
+    project: 'PROJECT M',
+    team: 'STUDIST',
+    members: ['Ruru Tanaka', 'Ryo Mitamura', 'Sayaka Hama', 'Mei Takenouchi', 'Ema Mizukami', 'Yutaro Hoshino'],
   },
 };
 
@@ -166,5 +190,12 @@ const TEAMS = {
     card.querySelectorAll('[data-field]').forEach((el) => { el.textContent = t[el.dataset.field]; });
     const img = card.querySelector('img');
     if (img) img.alt = `Team ${t.team}`;
+    if (t.logo) {
+      const logo = document.createElement('img');
+      logo.className = 'logo';
+      logo.src = `teams/${card.dataset.team}/${card.dataset.team}_logo.${t.logo}`;
+      logo.alt = '';
+      card.append(logo);
+    }
   });
 })();

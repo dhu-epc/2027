@@ -165,15 +165,32 @@ document.addEventListener('DOMContentLoaded', () => {
     $('modal-lbl').textContent = t.label;
     $('modal-proj').textContent = t.project;
     $('modal-team').textContent = t.team;
-    const ul = $('modal-members');
-    ul.replaceChildren(...t.members.map((name) => {
+    $('modal-about-wrap').hidden = !t.about;
+    $('modal-about').textContent = t.about || '';
+    const logo = $('modal-logo');
+    logo.hidden = !t.logo;
+    logo.src = t.logo ? `teams/${key}/${key}_logo.${t.logo}` : '';
+    logo.alt = t.logo ? `${t.team} logo` : '';
+    $('modal-members').replaceChildren(...t.members.map((name) => {
       const li = document.createElement('li');
       li.textContent = name;
       return li;
     }));
-    $('modal-about-cap').hidden = !t.about;
-    $('modal-about').hidden = !t.about;
-    $('modal-about').textContent = t.about || '';
+    const links = [['Website', t.url], ['Video', t.video]].filter(([, href]) => href);
+    $('modal-links-wrap').hidden = !links.length;
+    $('modal-links').replaceChildren(...links.map(([name, href]) => {
+      const li = document.createElement('li');
+      const el = document.createElement('a');
+      el.href = href; el.target = '_blank'; el.rel = 'noopener';
+      el.textContent = `${name} ↗`;
+      li.append(el);
+      return li;
+    }));
+    // Many members → two columns. No about → members/links move to the right column.
+    $('modal-members').classList.toggle('cols', t.members.length > 6);
+    const side = t.about ? $('modal-media') : $('modal-head');
+    side.append($('modal-members-wrap'), $('modal-links-wrap'));
+    $('modal-members-wrap').classList.toggle('after-head', !t.about);
     opener = btn;
     modal.showModal();
   }
