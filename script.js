@@ -187,7 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return li;
     }));
     // Many members → two columns. No about → members/links move to the right column.
-    $('modal-members').classList.toggle('cols', t.members.length > 6);
     const side = t.about ? $('modal-media') : $('modal-head');
     side.append($('modal-members-wrap'), $('modal-links-wrap'));
     $('modal-members-wrap').classList.toggle('after-head', !t.about);

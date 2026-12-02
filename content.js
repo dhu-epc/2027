@@ -44,12 +44,12 @@ const TEXT = {
   "teams.lead":
     "Grab a cup. Our students always have the best tea. That’s the tea.",
   "teams.groupSAB": "SA–B",
-  "teams.countSAB": "6 TEAMS",
+  "teams.countSAB": "7 TEAMS",
   "teams.groupCE": "C–E",
   "teams.countCE": "2 TEAMS",
   // ---- People
   "people.sheet": "SHEET 03 — CREDITS",
-  "people.lead": "MC, judges and the organizer. Details coming soon.",
+  "people.lead": "The organizer, MC and judges. Details coming soon.",
   "people.mc": "MC",
   "people.tba": "TBA",
   "people.nameAff": "Name / Affiliation",
@@ -163,15 +163,21 @@ const TEAMS = {
     video: 'https://youtu.be/9P90k95n2eA',
     logo: 'png',
   },
+  'sag226': {
+    label: 'SA–B  /  TEAM 07',
+    project: 'Rekindle',
+    team: 'SAG226',
+    members: ['Makiko Ebata Yamada', 'Aran Goto', 'Huh Joo One', 'Rehan Kabir', 'Keitaro Kishi', 'Airi Konno', 'Tomoya Kuda', 'Kojiro Ishii', 'Yoji Miura', 'Seio Naganuma', 'Yuino Nakajima', 'Kai Naoe', 'Haku Nonoichiya', 'Ayaka Taji', 'Mizu Takahashi', 'Fea Ayla Teke', 'Karina Tsukada', 'Niina Uchida', 'Nao Yoshida', 'Sayuki Tokito'],
+  },
   'were-creatures': {
-    label: 'C–E  /  TEAM 07',
+    label: 'C–E  /  TEAM 08',
     project: 'Exploration Adventure Game',
     team: 'We’re Creatures',
     members: ['Natsume Tsukamoto', 'Yukino Kurata', 'Misora Sugano', 'Sayoko Ishii', 'Yui Mizoguchi', 'Ruri Nakamura'],
     about: 'Explore the town, collect items, talk to its residents, and search for your parents. The theme of this game is love. There are multiple endings, and the choices you make throughout the game will determine which ending you reach. By making the right choices, you can achieve the best possible ending. By the time you finish this game, you will have discovered many different forms of love.',
   },
   'studist': {
-    label: 'C–E  /  TEAM 08',
+    label: 'C–E  /  TEAM 09',
     project: 'PROJECT M',
     team: 'STUDIST',
     members: ['Ruru Tanaka', 'Ryo Mitamura', 'Sayaka Hama', 'Mei Takenouchi', 'Ema Mizukami', 'Yutaro Hoshino'],
