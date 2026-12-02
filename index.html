@@ -432,12 +432,13 @@
   </div>
 </div>
 
-<dialog class="modal" id="team-modal" aria-labelledby="modal-proj">
+<dialog class="modal" id="team-modal" aria-labelledby="modal-proj" tabindex="-1">
   <button class="modal-close" type="button" data-close>CLOSE ×</button>
+  <button class="modal-nav prev" type="button" data-nav="-1" aria-label="Previous team">←</button>
+  <button class="modal-nav next" type="button" data-nav="1" aria-label="Next team">→</button>
   <div class="modal-inner">
     <div class="modal-media" id="modal-media">
       <img id="modal-img" src="" alt="">
-      <img class="modal-logo" id="modal-logo" src="" alt="" hidden>
       <div id="modal-members-wrap">
         <p class="mono cap">MEMBERS</p>
         <ul class="mono txt" id="modal-members"></ul>
@@ -449,6 +450,7 @@
     </div>
     <div class="modal-head" id="modal-head">
       <p class="mono lbl" id="modal-lbl"></p>
+      <img class="modal-logo" id="modal-logo" src="" alt="" hidden>
       <h3 class="bc proj" id="modal-proj"></h3>
       <p class="jp team" id="modal-team"></p>
       <div id="modal-about-wrap">
