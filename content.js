@@ -60,6 +60,7 @@ const TEXT = {
   "people.fujii": "Naotaka Fujii",
   "people.yoshimura": "Takeshi Yoshimura",
   "people.ebata": "Makiko Ebata Yamada",
+  "people.oshima": "David Oshima",
   "people.students": "Sena &amp; Yuka",
   "people.studentsAff": "Student Judges",
   // ---- Footer
