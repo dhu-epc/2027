@@ -61,6 +61,8 @@ const TEXT = {
   "people.yoshimura": "Takeshi Yoshimura",
   "people.ebata": "Makiko Ebata Yamada",
   "people.oshima": "David Oshima",
+  "people.message":
+    '<p>Twenty years ago, a student in the SA class and I started this English presentation contest together. Since then, the support of many students has helped me keep it going year after year.</p><p>I believe it is important for students to be able to share their creative work and ideas with people around the world through English. I hope this contest gives each of you a place to practice sharing what matters to you and the confidence to do so in Japan and beyond.</p><p class="sig">— Makiko Ebata Yamada</p>',
   "people.students": "Sena &amp; Yuka",
   "people.studentsAff": "Student Judges",
   // ---- Footer
