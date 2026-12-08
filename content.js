@@ -66,7 +66,7 @@ const TEXT = {
   "people.students": "Sena &amp; Yuka",
   "people.studentsAff": "Student Judges",
   // ---- Footer
-  "footer.credit": "Concept &amp; Design: Youmi Nagase",
+  "footer.credit": 'Concept &amp; Web Design: Youmi Nagase<span class="cr-sep"> / </span><span class="cr">Logo Design: Amatuka Rin</span>',
   "footer.copyright": "<small>© DHU EPC 2027</small>",
   // ---- About page (about.html)
   "about.sheet": "SHEET 04 — SPECIFICATION",
