@@ -49,6 +49,8 @@ const TEXT = {
   "teams.countCE": "2 TEAMS",
   // ---- People
   "people.sheet": "SHEET 03 — CREDITS",
+  "people.title": "MEET THE CONTEST TEAM",
+  "people.titleM": "MEET THE<br>CONTEST TEAM",
   "people.lead": "The organizer, MC and judges. Details coming soon.",
   "people.mc": "MC",
   "people.tba": "TBA",
