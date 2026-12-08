@@ -330,7 +330,7 @@ img { display: block; }
 @keyframes bob { 50% { translate: 0 4px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .gh, .js .gv, .js .rv, .js .title .ln > span, .js .rise > span,
+  .js .gh, .js .gv, .js .bar-gv, .js .rv, .js .title .ln > span, .js .rise > span,
   .js .card, .js .ph { transform: none !important; translate: none !important; scale: none !important; opacity: 1 !important; transition: none !important; }
   .js .cup .draw { stroke-dashoffset: 0 !important; transition: none !important; }
   .js .cup .sec { fill-opacity: .28 !important; }
@@ -366,6 +366,9 @@ br.m-br { display: none; }              /* break only where wanted: */
   content: ""; position: absolute; left: -2026.22px; width: 5440px; height: 1px; bottom: 11.46px; background: var(--guide);
 }
 .m-foot-brand + .m-foot-copy { margin-top: -2.46px; } /* first line after the brand: baseline back on the grid */
+/* EPC logo (white on transparent, 1200 × 549) */
+.epc-logo { width: auto; }
+.m-foot-logo { display: block; height: 48px; width: auto; margin: 0 0 24px 27px; }
 .m-foot-copy { margin-left: 28px; font-size: 11px; line-height: 24px; letter-spacing: .04em; color: rgba(255,255,255,.7); }
 
 .m-nav a { top: 28px; font-size: 11px; line-height: 16px; }
@@ -407,12 +410,16 @@ br.m-br { display: none; }              /* break only where wanted: */
   background-position: calc(50% - 660px * var(--scale, 1)) 0, calc(50% - 660px * var(--scale, 1)) 0, calc(50% - 708px * var(--scale, 1)) 0, calc(50% - 708px * var(--scale, 1)) 0;
   border-bottom: 1px solid var(--guide);
 }
+/* Bar guides: as long as the first sheet's guides (set by script.js) and clipped by .bar-inner,
+   so on load they grow with them as one line from the top of the screen */
 .bar-gv { position: absolute; top: 0; width: 1px; height: 48px; background: var(--guide); }
+.js .bar-gv { transform: scaleY(0); transform-origin: center top; }
+.js .topbar.in .bar-gv { transform: none; transition: transform 1.4s var(--ease) calc(var(--i, 0) * 70ms); }
 .m-only { display: none; }
-/* Logo slot: text for now; an <img> dropped in here is sized to the bar */
+/* Logo slot: the EPC logo, 2 cells tall = the full height of the bar */
 .logo-slot { display: inline-block; height: 16px; line-height: 16px; }
-.logo-slot img { display: block; height: 24px; width: auto; margin-top: -4px; }
-.bar-inner { position: relative; width: 1440px; height: 48px; margin: 0 auto; zoom: var(--scale, 1); }
+.logo-slot img { display: block; height: 48px; width: auto; margin-top: -16px; }
+.bar-inner { position: relative; width: 1440px; height: 48px; margin: 0 auto; zoom: var(--scale, 1); overflow: hidden; }
 .brand { position: absolute; left: 97.5px; top: 16px; font-size: 12px; line-height: 16px; letter-spacing: .1em; }
 .bar-links a {
   position: absolute; top: 16px; font-size: 12px; line-height: 16px; letter-spacing: .1em;

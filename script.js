@@ -51,8 +51,29 @@ function decode(el, duration = 700) {
   requestAnimationFrame(frame);
 }
 
+// The bar's guides continue the first sheet's guides: same length, same stagger,
+// clipped by the bar, so on load each pair grows as one line from the top of the screen.
+function revealBar(section) {
+  const bar = document.getElementById('topbar');
+  if (!bar || bar.classList.contains('in')) return;
+  const first = section.parentElement.querySelector(':scope > .sheet') === section;
+  const scale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale')) || 1;
+  bar.querySelectorAll('.bar-gv').forEach((b) => {
+    if (!b.offsetParent) return; // the other layout's guides
+    const g = first && [...section.querySelectorAll('.gv')].find((x) => x.style.left === b.style.left);
+    if (!g) return; // page opened mid-scroll: just grow the bar's own 48px
+    g.style.transform = 'none';
+    const h = g.getBoundingClientRect().height;
+    g.style.transform = '';
+    b.style.height = `${Math.max(48, h / scale)}px`;
+    b.style.setProperty('--i', g.style.getPropertyValue('--i'));
+  });
+  bar.classList.add('in');
+}
+
 function reveal(section) {
   if (section.classList.contains('in')) return;
+  revealBar(section);
   section.classList.add('in');
   section.querySelectorAll('[data-decode]').forEach((el) => {
     if (el.closest('.card')) return;

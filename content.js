@@ -5,7 +5,7 @@
 
 const TEXT = {
   // ---- Top bar / menu
-  "brand.short": "DHU EPC 2027", // top bar (until the logo arrives)
+  "brand.short": '<img src="assets/epc-logo.png" alt="DHU EPC 2027" width="1200" height="549">', // top bar logo
   brand: 'DHU English Presentation <br class="m-br">Contest 2027', // <br class="m-br"> = line break in the mobile footer only
   "nav.about": "ABOUT",
   "nav.teams": "TEAMS",
