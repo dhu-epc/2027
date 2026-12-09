@@ -9,7 +9,7 @@ const TEXT = {
   brand: 'DHU English Presentation <br class="m-br">Contest 2027', // <br class="m-br"> = line break in the mobile footer only
   "nav.about": "ABOUT",
   "nav.teams": "TEAMS",
-  "nav.people": "PEOPLE",
+  "nav.people": "ORGANIZERS",
   "menu.no1": "01",
   "menu.no2": "02",
   "menu.no3": "03",
@@ -49,9 +49,7 @@ const TEXT = {
   "teams.countCE": "2 TEAMS",
   // ---- People
   "people.sheet": "SHEET 03 — CREDITS",
-  "people.title": "MEET THE CONTEST TEAM",
-  "people.titleM": "MEET THE<br>CONTEST TEAM",
-  "people.lead": "The organizer, MC and judges. Details coming soon.",
+  "people.lead": "Meet the contest team — the organizer, MC and judges.",
   "people.mc": "MC",
   "people.tba": "TBA",
   "people.nameAff": "Name / Affiliation",

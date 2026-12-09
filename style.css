@@ -2,6 +2,7 @@
    Layout follows the Figma file 1:1 at 1440px wide (24px grid). */
 
 :root {
+  color-scheme: only light; /* keep forced dark mode from darkening white fills */
   --bg: #315bd3;
   --white: #fff;
   --guide: rgba(255, 255, 255, .35);
@@ -353,7 +354,7 @@ img { display: block; }
 .mobile .frame { width: 390px; }
 .m-hero   { height: 1080px; }
 .m-teams  { height: 3984px; }
-.m-people { height: 1608px; }
+.m-people { height: 1536px; }
 .m-footer { height: auto; }
 .m-footer > .frame { height: auto; padding: 58.46px 0 40px; }
 /* Mobile footer: the brand may wrap. 48px lines keep each line's glyphs on the grid
